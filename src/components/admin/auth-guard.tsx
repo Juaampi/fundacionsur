@@ -50,7 +50,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 
   if (!configured) {
     return (
-      <div className="rounded-[2rem] border border-dashed border-[var(--color-accent)]/35 bg-white p-8 text-sm leading-7 text-[var(--color-muted)]">
+      <div className="surface-card rounded-[2rem] border border-dashed border-[var(--color-accent)]/35 p-8 text-sm leading-7 text-white/72">
         Configurá `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `AUTH_SECRET` para
         habilitar el acceso privado.
       </div>
@@ -59,7 +59,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 
   if (loading || !session) {
     return (
-      <div className="rounded-[2rem] bg-white p-8 text-sm text-[var(--color-muted)] shadow-[0_24px_45px_rgba(13,40,48,0.08)]">
+      <div className="surface-card rounded-[2rem] p-8 text-sm text-white/72">
         Verificando acceso...
       </div>
     );

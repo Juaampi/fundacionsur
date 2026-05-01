@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { contactInfo } from "@/services/site-content";
@@ -7,12 +8,25 @@ export function SiteFooter() {
     <footer className="border-t border-white/8 bg-[rgba(7,17,22,0.72)] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.3fr_0.8fr_0.9fr] lg:px-8">
         <div className="space-y-4">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-sand)]">
-            Fundación Sur
-          </p>
-          <h3 className="font-serif-display text-3xl">
-            Formación técnica con impacto real.
-          </h3>
+          <div className="flex items-center gap-4">
+            <div className="overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src="/brand/fundacion-sur-poster.jpeg"
+                alt="Fundación Sur"
+                width={72}
+                height={72}
+                className="h-[72px] w-[72px] object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-sand)]">
+                Fundación Sur
+              </p>
+              <h3 className="font-serif-display text-3xl">
+                Formación técnica con impacto real.
+              </h3>
+            </div>
+          </div>
           <p className="max-w-xl text-sm leading-7 text-white/72">
             Servicios educativos con foco en capacitación laboral, seguridad,
             productividad, certificación y trayectorias formativas sostenibles.

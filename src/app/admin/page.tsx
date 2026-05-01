@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <main className="min-h-screen bg-[var(--color-paper)] px-4 py-10 sm:px-6 lg:px-8">
+    <main className="page-shell min-h-screen px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <AdminPageContent />
       </div>

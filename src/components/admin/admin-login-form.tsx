@@ -47,19 +47,19 @@ export function AdminLoginForm() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-[2rem] bg-white p-8 shadow-[0_28px_60px_rgba(13,40,48,0.10)]">
+    <div className="surface-card w-full max-w-md rounded-[2rem] p-8">
       <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
         Panel administrador
       </p>
-      <h1 className="mt-3 font-serif-display text-4xl text-[var(--color-ink)]">
+      <h1 className="mt-3 font-display text-4xl font-black text-white">
         Ingresar
       </h1>
-      <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
+      <p className="mt-3 text-sm leading-7 text-white/72">
         Acceso privado para gestionar contenidos con Neon y archivos en
         Cloudinary.
       </p>
       {!configured ? (
-        <p className="mt-6 rounded-2xl bg-[var(--color-paper)] px-4 py-3 text-sm text-[var(--color-muted)]">
+        <p className="mt-6 rounded-2xl border border-dashed border-[var(--color-accent)]/35 bg-white/5 px-4 py-3 text-sm text-white/72">
           Configurá las variables del administrador para habilitar el login.
         </p>
       ) : (
@@ -69,7 +69,7 @@ export function AdminLoginForm() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="Email"
-            className="rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-[var(--color-accent)]"
+            className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-white/35 focus:border-[var(--color-accent)]"
             required
           />
           <input
@@ -77,18 +77,18 @@ export function AdminLoginForm() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Contraseña"
-            className="rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-[var(--color-accent)]"
+            className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-white/35 focus:border-[var(--color-accent)]"
             required
           />
           {message ? (
-            <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
               {message}
             </p>
           ) : null}
           <button
             type="submit"
             disabled={loading}
-            className="rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white transition disabled:opacity-60"
+            className="rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-slate-950 transition disabled:opacity-60"
           >
             {loading ? "Ingresando..." : "Iniciar sesión"}
           </button>

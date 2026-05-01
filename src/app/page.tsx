@@ -181,10 +181,10 @@ export default function HomePage() {
               <div className="surface-card rounded-[2rem] p-4">
                 <div className="relative min-h-[320px] overflow-hidden rounded-[1.6rem] bg-black/20">
                   <Image
-                    src="/brand/legacy-logo.png"
-                    alt="Identidad Fundación Sur"
+                    src="/brand/fundacion-sur-poster.jpeg"
+                    alt="Afiche institucional Fundación Sur"
                     fill
-                    className="object-contain p-6"
+                    className="object-cover"
                   />
                 </div>
               </div>

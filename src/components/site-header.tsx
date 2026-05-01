@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
@@ -23,7 +24,15 @@ export function SiteHeader() {
     <header className="header">
       <div className="header-inner">
         <Link href="/" className="header-brand" onClick={() => setOpen(false)}>
-          <div className="header-brand-icon">FS</div>
+          <div className="header-brand-icon overflow-hidden">
+            <Image
+              src="/brand/fundacion-sur-poster.jpeg"
+              alt="Fundación Sur"
+              width={40}
+              height={40}
+              className="h-full w-full object-cover"
+            />
+          </div>
           <div className="header-brand-text">
             <span className="header-brand-label">Fundación Sur</span>
             <span className="header-brand-name">Servicios Educativos</span>

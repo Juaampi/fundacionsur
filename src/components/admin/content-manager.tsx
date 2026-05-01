@@ -169,22 +169,22 @@ export function ContentManager({ session }: ContentManagerProps) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 rounded-[2rem] bg-white p-6 shadow-[0_24px_50px_rgba(13,40,48,0.08)] lg:flex-row lg:items-center lg:justify-between">
+      <div className="surface-card flex flex-col gap-4 rounded-[2rem] p-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--color-accent)]">
             Panel administrador
           </p>
-          <h1 className="mt-2 font-serif-display text-4xl text-[var(--color-ink)]">
+          <h1 className="mt-2 font-display text-4xl font-black text-white">
             Gestión de materiales
           </h1>
-          <p className="mt-2 text-sm text-[var(--color-muted)]">
+          <p className="mt-2 text-sm text-white/72">
             Sesión iniciada como {session.email}
           </p>
         </div>
         <button
           type="button"
           onClick={() => void handleLogout()}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-[var(--color-ink)] transition hover:border-[var(--color-accent)]"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-[var(--color-accent)]"
         >
           <LogOut className="h-4 w-4" />
           Cerrar sesión
@@ -192,7 +192,7 @@ export function ContentManager({ session }: ContentManagerProps) {
       </div>
 
       {!configured ? (
-        <div className="rounded-[2rem] border border-dashed border-[var(--color-accent)]/35 bg-white p-8 text-sm leading-7 text-[var(--color-muted)]">
+        <div className="surface-card rounded-[2rem] border border-dashed border-[var(--color-accent)]/35 p-8 text-sm leading-7 text-white/72">
           Configurá `DATABASE_URL`, `CLOUDINARY_CLOUD_NAME`,
           `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `ADMIN_EMAIL`,
           `ADMIN_PASSWORD` y `AUTH_SECRET`.
@@ -201,11 +201,11 @@ export function ContentManager({ session }: ContentManagerProps) {
         <div className="grid gap-8 xl:grid-cols-[0.95fr_1.25fr]">
           <form
             onSubmit={handleSave}
-            className="grid gap-4 rounded-[2rem] bg-white p-6 shadow-[0_24px_50px_rgba(13,40,48,0.08)]"
+            className="surface-card grid gap-4 rounded-[2rem] p-6"
           >
             <div className="flex items-center gap-3">
               <Plus className="h-5 w-5 text-[var(--color-accent)]" />
-              <h2 className="text-xl font-semibold text-[var(--color-ink)]">
+              <h2 className="text-xl font-semibold text-white">
                 {form.id ? "Editar contenido" : "Nuevo contenido"}
               </h2>
             </div>
@@ -214,7 +214,7 @@ export function ContentManager({ session }: ContentManagerProps) {
               onChange={(event) =>
                 setForm((current) => ({ ...current, title: event.target.value }))
               }
-              className="rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-[var(--color-accent)]"
+              className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-white/35 focus:border-[var(--color-accent)]"
               placeholder="Título"
               required
             />
@@ -226,7 +226,7 @@ export function ContentManager({ session }: ContentManagerProps) {
                   description: event.target.value,
                 }))
               }
-              className="rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-[var(--color-accent)]"
+              className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-white/35 focus:border-[var(--color-accent)]"
               placeholder="Descripción"
               rows={5}
               required
@@ -240,10 +240,10 @@ export function ContentManager({ session }: ContentManagerProps) {
                     category: event.target.value,
                   }))
                 }
-                className="rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-[var(--color-accent)]"
+                className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-[var(--color-accent)]"
               >
                 {categories.map((category) => (
-                  <option key={category} value={category}>
+                  <option key={category} value={category} className="bg-[var(--color-panel)] text-white">
                     {category}
                   </option>
                 ))}
@@ -254,7 +254,7 @@ export function ContentManager({ session }: ContentManagerProps) {
                 onChange={(event) =>
                   setForm((current) => ({ ...current, date: event.target.value }))
                 }
-                className="rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-[var(--color-accent)]"
+                className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-[var(--color-accent)]"
                 required
               />
             </div>
@@ -266,41 +266,46 @@ export function ContentManager({ session }: ContentManagerProps) {
                   status: event.target.value as ContentStatus,
                 }))
               }
-              className="rounded-2xl border border-black/10 px-4 py-3 outline-none focus:border-[var(--color-accent)]"
+              className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-[var(--color-accent)]"
             >
-              <option value="draft">Borrador</option>
-              <option value="published">Publicado</option>
+              <option value="draft" className="bg-[var(--color-panel)] text-white">Borrador</option>
+              <option value="published" className="bg-[var(--color-panel)] text-white">Publicado</option>
             </select>
             <div className="grid gap-4 md:grid-cols-2">
-              <label className="grid gap-2 rounded-2xl border border-dashed border-black/10 px-4 py-4">
-                <span className="text-sm font-semibold text-[var(--color-ink)]">
+              <label className="grid gap-2 rounded-2xl border border-dashed border-white/12 bg-white/4 px-4 py-4">
+                <span className="text-sm font-semibold text-white">
                   Archivo principal
                 </span>
-                <input type="file" onChange={(event) => updateFile(event, "file")} />
+                <input
+                  type="file"
+                  onChange={(event) => updateFile(event, "file")}
+                  className="text-sm text-white/72 file:mr-4 file:rounded-full file:border-0 file:bg-[var(--color-accent)] file:px-4 file:py-2 file:font-semibold file:text-slate-950"
+                />
                 {form.existing_file_url ? (
-                  <span className="text-xs text-[var(--color-muted)]">
+                  <span className="text-xs text-white/55">
                     Ya hay un archivo cargado.
                   </span>
                 ) : null}
               </label>
-              <label className="grid gap-2 rounded-2xl border border-dashed border-black/10 px-4 py-4">
-                <span className="text-sm font-semibold text-[var(--color-ink)]">
+              <label className="grid gap-2 rounded-2xl border border-dashed border-white/12 bg-white/4 px-4 py-4">
+                <span className="text-sm font-semibold text-white">
                   Imagen opcional
                 </span>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={(event) => updateFile(event, "image")}
+                  className="text-sm text-white/72 file:mr-4 file:rounded-full file:border-0 file:bg-[var(--color-accent)] file:px-4 file:py-2 file:font-semibold file:text-slate-950"
                 />
                 {form.existing_image_url ? (
-                  <span className="text-xs text-[var(--color-muted)]">
+                  <span className="text-xs text-white/55">
                     Ya hay una imagen cargada.
                   </span>
                 ) : null}
               </label>
             </div>
             {message ? (
-              <p className="rounded-2xl bg-[var(--color-paper)] px-4 py-3 text-sm text-[var(--color-muted)]">
+              <p className="rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white/72">
                 {message}
               </p>
             ) : null}
@@ -308,7 +313,7 @@ export function ContentManager({ session }: ContentManagerProps) {
               <button
                 type="submit"
                 disabled={saving || (!form.file && !form.existing_file_url)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-slate-950 transition disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Upload className="h-4 w-4" />
                 {saving ? "Guardando..." : form.id ? "Actualizar" : "Publicar"}
@@ -316,48 +321,48 @@ export function ContentManager({ session }: ContentManagerProps) {
               <button
                 type="button"
                 onClick={() => setForm(defaultForm)}
-                className="rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-[var(--color-ink)]"
+                className="rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white"
               >
                 Limpiar
               </button>
             </div>
           </form>
 
-          <section className="rounded-[2rem] bg-white p-6 shadow-[0_24px_50px_rgba(13,40,48,0.08)]">
+          <section className="surface-card rounded-[2rem] p-6">
             <div className="mb-6">
-              <h2 className="text-xl font-semibold text-[var(--color-ink)]">
+              <h2 className="text-xl font-semibold text-white">
                 Contenidos cargados
               </h2>
-              <p className="text-sm text-[var(--color-muted)]">
+              <p className="text-sm text-white/72">
                 Publicados y borradores listos para editar.
               </p>
             </div>
             {loading ? (
-              <p className="text-sm text-[var(--color-muted)]">Cargando contenidos...</p>
+              <p className="text-sm text-white/72">Cargando contenidos...</p>
             ) : (
               <div className="grid gap-4">
                 {items.map((item) => (
                   <article
                     key={item.id}
-                    className="rounded-[1.5rem] border border-black/6 bg-[var(--color-paper)] p-5"
+                    className="rounded-[1.5rem] border border-white/8 bg-white/4 p-5"
                   >
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                       <div className="space-y-2">
                         <div className="flex flex-wrap items-center gap-3">
-                          <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+                          <span className="rounded-full bg-white/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)]">
                             {item.category}
                           </span>
-                          <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-muted)]">
+                          <span className="text-xs font-medium uppercase tracking-[0.16em] text-white/50">
                             {item.status === "published" ? "Publicado" : "Borrador"}
                           </span>
                         </div>
-                        <h3 className="text-xl font-semibold text-[var(--color-ink)]">
+                        <h3 className="text-xl font-semibold text-white">
                           {item.title}
                         </h3>
-                        <p className="text-sm leading-7 text-[var(--color-muted)]">
+                        <p className="text-sm leading-7 text-white/72">
                           {item.description}
                         </p>
-                        <p className="text-xs text-[var(--color-muted)]">
+                        <p className="text-xs text-white/50">
                           Fecha: {formatDate(item.date)}
                         </p>
                       </div>
@@ -380,7 +385,7 @@ export function ContentManager({ session }: ContentManagerProps) {
                               image: null,
                             })
                           }
-                          className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[var(--color-ink)]"
+                          className="inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-2 text-sm font-semibold text-white"
                         >
                           <Pencil className="h-4 w-4" />
                           Editar
@@ -398,7 +403,7 @@ export function ContentManager({ session }: ContentManagerProps) {
                   </article>
                 ))}
                 {!items.length ? (
-                  <p className="text-sm text-[var(--color-muted)]">
+                  <p className="text-sm text-white/72">
                     Todavía no hay contenidos creados.
                   </p>
                 ) : null}
