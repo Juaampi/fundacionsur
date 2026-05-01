@@ -1,65 +1,449 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Download, LockKeyhole, Play, ShieldCheck } from "lucide-react";
 
-export default function Home() {
+import { ContactForm } from "@/components/contact-form";
+import { SectionHeading } from "@/components/section-heading";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { formatDate } from "@/lib/utils";
+import {
+  contactInfo,
+  featuredVideos,
+  galleryImages,
+  heroMetrics,
+  institutionalCopy,
+  institutionalPillars,
+  newsItems,
+  programs,
+} from "@/services/site-content";
+
+const courseImages = [
+  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-20.13.51-8.jpeg",
+  "https://csurfundacion.org/wp-content/uploads/2022/07/WhatsApp-Image-2022-05-09-at-11.13.13-PM-1.jpeg",
+  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.12.53-2.jpeg",
+];
+
+export default function HomePage() {
+  const titleParts = institutionalCopy.title.split(" ");
+  const accentWord = titleParts.pop();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className="page-shell text-[var(--color-text)]">
+      <SiteHeader />
+
+      <main>
+        <section id="inicio" className="hero-full relative overflow-hidden border-b border-white/8">
+          <div className="hero-background">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="https://csurfundacion.org/wp-content/uploads/2021/03/18622228_856413581182765_1916577157629690074_n-1.jpg"
+              alt="Capacitación práctica en maquinaria pesada"
+              fill
+              priority
+              className="hero-background-img"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+
+          <div className="hero-overlay-primary" />
+          <div className="hero-overlay-secondary" />
+
+          <div className="hero-content">
+            <div className="hero-content-inner">
+              <div className="hero-eyebrow">{institutionalCopy.eyebrow}</div>
+
+              <h1 className="hero-title max-w-6xl">
+                {titleParts.join(" ")}{" "}
+                <span className="hero-title-accent">{accentWord}</span>
+              </h1>
+
+              <p className="hero-description max-w-3xl">
+                {institutionalCopy.subtitle}
+              </p>
+
+              <div className="hero-actions">
+                <a
+                  href={`https://wa.me/${contactInfo.whatsapp}?text=Hola%2C%20quiero%20información%20sobre%20los%20cursos.`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="primary-button"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                  Pedir información
+                </a>
+
+                <Link href="/#galeria" className="secondary-button">
+                  Ver galería
+                </Link>
+              </div>
+
+              <div className="hero-tags">
+                <span className="hero-tag">Formación profesional</span>
+                <span className="hero-tag">Certificación laboral</span>
+                <span className="hero-tag">Capacitación in company</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-shell py-10 sm:py-14">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {heroMetrics.map((metric) => (
+              <article
+                key={metric.label}
+                className="surface-card rounded-[1.75rem] px-5 py-6"
+              >
+                <strong className="block font-display text-3xl font-black text-white">
+                  {metric.value}
+                </strong>
+                <p className="mt-2 text-sm leading-6 text-white/62">{metric.label}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section-shell pb-8">
+          <div className="surface-card rounded-[2.3rem] px-8 py-8 text-center gold-glow">
+            <p className="mx-auto max-w-4xl font-display text-2xl font-black leading-tight text-white sm:text-3xl lg:text-4xl">
+              Sumá el conocimiento y la experiencia y lográ como resultado el saber hacer.
+            </p>
+          </div>
+        </section>
+
+        <section className="section-shell py-16">
+          <SectionHeading
+            eyebrow="Ecosistema digital"
+            title="El diseño moderno convive con materiales, panel y contenido real"
+            description="La web pública mantiene el look nuevo, mientras el panel administrador y la sección de materiales siguen funcionando dentro del mismo proyecto."
+          />
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            <article className="surface-card rounded-[2rem] p-6">
+              <div className="mb-4 inline-flex rounded-2xl bg-white/8 p-3 text-[var(--color-accent)]">
+                <Download className="h-5 w-5" />
+              </div>
+              <h3 className="text-2xl font-black text-white">Materiales para alumnos</h3>
+              <p className="mt-3 text-sm text-white/72">
+                La sección pública de materiales sigue viva en <span className="text-white">/downloads</span>, integrada al mismo estilo y lista para mostrar lo publicado desde admin.
+              </p>
+              <Link href="/downloads" className="mt-5 inline-flex text-sm font-semibold text-[var(--color-accent)]">
+                Ir a materiales
+              </Link>
+            </article>
+
+            <article className="surface-card rounded-[2rem] p-6">
+              <div className="mb-4 inline-flex rounded-2xl bg-white/8 p-3 text-[var(--color-accent)]">
+                <LockKeyhole className="h-5 w-5" />
+              </div>
+              <h3 className="text-2xl font-black text-white">Panel administrador</h3>
+              <p className="mt-3 text-sm text-white/72">
+                El panel se conserva para cargar contenido, guardar borradores y publicar materiales sin modificar la experiencia pública del sitio.
+              </p>
+              <Link href="/admin/login" className="mt-5 inline-flex text-sm font-semibold text-[var(--color-accent)]">
+                Entrar al admin
+              </Link>
+            </article>
+
+            <article className="surface-card rounded-[2rem] p-6">
+              <div className="mb-4 inline-flex rounded-2xl bg-white/8 p-3 text-[var(--color-accent)]">
+                <Play className="h-5 w-5" />
+              </div>
+              <h3 className="text-2xl font-black text-white">Más contenido visible</h3>
+              <p className="mt-3 text-sm text-white/72">
+                Recuperamos institucional, cursos, videos, galería, artículos y contacto para que la home no vuelva a sentirse vacía o genérica.
+              </p>
+              <Link href="/#galeria" className="mt-5 inline-flex text-sm font-semibold text-[var(--color-accent)]">
+                Ver galería
+              </Link>
+            </article>
+          </div>
+        </section>
+
+        <section id="institucional" className="section-shell py-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <SectionHeading
+                eyebrow="Quiénes somos"
+                title={institutionalCopy.aboutTitle}
+                description="Una institución enfocada en desempeño técnico real, empleabilidad y formación ligada al contexto productivo."
+              />
+
+              <div className="mt-8 grid gap-5">
+                {institutionalCopy.aboutParagraphs.map((paragraph) => (
+                  <p key={paragraph} className="text-base leading-8 text-white/72">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-[0.74fr_1.26fr]">
+              <div className="surface-card rounded-[2rem] p-4">
+                <div className="relative min-h-[320px] overflow-hidden rounded-[1.6rem] bg-black/20">
+                  <Image
+                    src="/brand/legacy-logo.png"
+                    alt="Identidad Fundación Sur"
+                    fill
+                    className="object-contain p-6"
+                  />
+                </div>
+              </div>
+
+              <div className="surface-card rounded-[2rem] p-4">
+                <div className="grid gap-4">
+                  {galleryImages.slice(0, 3).map((image) => (
+                    <div key={image} className="relative h-32 overflow-hidden rounded-[1.35rem]">
+                      <Image
+                        src={image}
+                        alt="Galería institucional"
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-shell py-16">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+            <div className="surface-card rounded-[2rem] p-6">
+              <p className="section-label">Qué hacemos</p>
+              <h2 className="mt-5">Formación y capacitación para contextos productivos exigentes</h2>
+              <div className="mt-6 grid gap-4">
+                {institutionalCopy.differentiationBullets.map((bullet) => (
+                  <div key={bullet} className="flex gap-3 text-sm leading-7 text-white/72">
+                    <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
+                    <span>{bullet}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              {institutionalPillars.map((pillar) => (
+                <article key={pillar.title} className="surface-card rounded-[1.9rem] p-6">
+                  <h3 className="text-2xl font-black text-white">{pillar.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-white/72">{pillar.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="cursos" className="section-shell py-16">
+          <SectionHeading
+            eyebrow="Cursos destacados"
+            title="Capacitaciones intensivas con enfoque operativo y certificación"
+            description="Programas pensados para desarrollar criterio, destreza y seguridad en el uso de equipos."
+          />
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {programs.map((program, index) => (
+              <article
+                key={program.title}
+                className="surface-card overflow-hidden rounded-[2rem]"
+              >
+                <div className="relative h-72">
+                  <Image
+                    src={courseImages[index] ?? courseImages[0]}
+                    alt={program.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+
+                <div className="p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-accent)]">
+                    Capacitación aplicada
+                  </p>
+                  <h3 className="mt-3 text-2xl font-black text-white">{program.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-white/72">{program.description}</p>
+
+                  <ul className="mt-5 space-y-3">
+                    {program.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3 text-sm leading-7 text-white/72">
+                        <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section-shell py-16">
+          <SectionHeading
+            eyebrow="Capacitación en acción"
+            title="Más contenido, más contexto y más realidad de campo"
+            description="La home incorpora videos del sitio original pero organizados con una lectura mucho más clara."
+          />
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            {featuredVideos.map((video) => (
+              <article
+                key={video.title}
+                className="surface-card overflow-hidden rounded-[2rem]"
+              >
+                <div className="aspect-video">
+                  <iframe
+                    src={video.embedUrl}
+                    title={video.title}
+                    className="h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-black text-white">{video.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-white/72">{video.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="galeria" className="section-shell py-16">
+          <SectionHeading
+            eyebrow="Galería"
+            title="Una galería real, no una maqueta vacía"
+            description="Imágenes del sitio original para darle más cuerpo visual, más contexto y una sensación de actividad real."
+          />
+
+          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {galleryImages.map((image, index) => (
+              <figure
+                key={image}
+                className={`surface-card relative overflow-hidden rounded-[1.8rem] ${
+                  index === 0 ? "md:col-span-2 xl:col-span-2 h-[360px]" : "h-[260px]"
+                }`}
+              >
+                <Image
+                  src={image}
+                  alt="Prácticas y formación Fundación Sur"
+                  fill
+                  className="object-cover transition duration-500 hover:scale-105"
+                />
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section id="articulos" className="section-shell py-16">
+          <SectionHeading
+            eyebrow="Artículos"
+            title="Novedades y contenido"
+            description="Actividad reciente, materiales y bloques de contenido para que la home tenga continuidad real."
+          />
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {newsItems.map((item) => (
+              <article
+                key={item.title}
+                className="surface-card rounded-[2rem] p-6"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-accent)]">
+                  {formatDate(item.date)}
+                </p>
+                <h3 className="mt-4 text-2xl font-black text-white">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-white/72">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section-shell py-16">
+          <div className="surface-card grid gap-8 rounded-[2.2rem] p-6 lg:grid-cols-[260px_1fr] lg:p-8">
+            <div className="relative aspect-square overflow-hidden rounded-[1.7rem] border border-white/8 bg-black/20">
+              <Image
+                src="https://csurfundacion.org/wp-content/uploads/2021/03/angel.png"
+                alt={institutionalCopy.directorName}
+                fill
+                className="object-cover"
+              />
+            </div>
+
+            <div className="space-y-5">
+              <div>
+                <p className="section-label">Dirección académica</p>
+                <h2 className="mt-4">{institutionalCopy.directorName}</h2>
+              </div>
+
+              <p className="max-w-3xl text-base leading-8 text-white/72">
+                {institutionalCopy.directorText}
+              </p>
+
+              <p className="text-sm leading-7 text-white/72">
+                Matrícula Nacional N° 016 “A”/17 - Expte. N° 0007/127808/2016. Ministerio de Justicia y Derechos Humanos / Dirección General de Inspecciones de Personas Jurídicas / Gobierno de la Provincia de Córdoba.
+              </p>
+
+              <div className="rounded-[1.5rem] border border-white/8 bg-white/5 p-5">
+                <p className="text-sm leading-7 text-white/72">
+                  Unidad Capacitadora Nacional Nro 27.508. Autorizado por el Ministerio de Industria de la Nación.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contacto" className="section-shell py-16">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="space-y-6">
+              <SectionHeading
+                eyebrow="Contacto"
+                title="Hablemos de la próxima capacitación"
+                description="Si querés recibir información sobre cursos, programas para empresas o capacitaciones itinerantes, podés escribirnos directamente o dejar tu consulta."
+              />
+
+              <div className="grid gap-3 text-sm text-white/72">
+                {contactInfo.phones.map((phone) => (
+                  <p key={phone}>{phone}</p>
+                ))}
+                {contactInfo.emails.map((email) => (
+                  <p key={email}>{email}</p>
+                ))}
+                <p>{contactInfo.address}</p>
+              </div>
+
+              <div className="flex flex-wrap gap-4">
+                <a
+                  href={contactInfo.facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm font-semibold text-white/72 transition hover:text-white"
+                >
+                  Facebook
+                </a>
+                <a
+                  href={contactInfo.youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm font-semibold text-white/72 transition hover:text-white"
+                >
+                  YouTube
+                </a>
+                <a
+                  href={`https://wa.me/${contactInfo.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm font-semibold text-white/72 transition hover:text-white"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <ContactForm />
+          </div>
+        </section>
       </main>
+
+      <SiteFooter />
+      <WhatsAppFloat />
     </div>
   );
 }

@@ -1,36 +1,158 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Escuela de Oficios | Sur Servicios Educativos
 
-## Getting Started
+Rediseño completo del sitio institucional con:
 
-First, run the development server:
+- Next.js + React + TypeScript + Tailwind CSS
+- Neon PostgreSQL para contenidos
+- Cloudinary para archivos e imágenes
+- Panel privado con login por credenciales y cookie segura
+- Deploy listo para Netlify
+
+## Stack
+
+- Next.js App Router
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Neon
+- Cloudinary
+- Netlify + `@netlify/plugin-nextjs`
+
+## Instalación
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+Completar `.env.local`:
+
+```env
+DATABASE_URL=postgresql://...
+CLOUDINARY_CLOUD_NAME=...
+CLOUDINARY_API_KEY=...
+CLOUDINARY_API_SECRET=...
+ADMIN_EMAIL=admin@tu-dominio.com
+ADMIN_PASSWORD=tu-clave-segura
+AUTH_SECRET=una-clave-larga-y-segura
+NEXT_PUBLIC_SITE_URL=https://tu-dominio.netlify.app
+```
+
+Luego iniciar:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Migración
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para crear la tabla en Neon desde este proyecto:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run db:migrate
+```
 
-## Learn More
+El comando toma `DATABASE_URL` desde `.env.local` o `.env` y ejecuta [neon/schema.sql](./neon/schema.sql).
 
-To learn more about Next.js, take a look at the following resources:
+## Configuración de Neon
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Crear una base en Neon.
+2. Ejecutar [neon/schema.sql](./neon/schema.sql).
+3. Copiar el connection string en `DATABASE_URL`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Configuración de Cloudinary
 
-## Deploy on Vercel
+1. Crear cuenta o usar una existente.
+2. Copiar:
+   - cloud name
+   - api key
+   - api secret
+3. Guardarlos en `.env.local`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Los archivos principales se suben como recurso `raw` y las imágenes como recurso `image`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Login administrador
+
+El admin usa credenciales definidas por variables de entorno:
+
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+- `AUTH_SECRET`
+
+Se crea una cookie HTTP-only firmada con `jose`, compatible con despliegue serverless.
+
+## Estructura
+
+- `src/app`: rutas públicas, admin y APIs
+- `src/components`: componentes reutilizables
+- `src/lib`: auth, db, cloudinary y utilidades
+- `src/services`: contenido institucional base
+- `src/types`: tipos compartidos
+- `neon/schema.sql`: estructura de tabla
+
+## Panel admin
+
+Rutas:
+
+- `/admin/login`: login
+- `/admin`: dashboard privado con CRUD
+
+Cada contenido permite cargar:
+
+- título
+- descripción
+- categoría
+- fecha
+- archivo principal
+- imagen opcional
+- estado `published` o `draft`
+
+Los archivos se suben a Cloudinary y las URLs quedan guardadas en la tabla `class_contents` de Neon.
+
+## Descargas públicas
+
+Ruta:
+
+- `/downloads`
+
+Muestra únicamente materiales `published` con:
+
+- título
+- descripción
+- categoría
+- fecha
+- botón de descarga
+- filtros por categoría
+- buscador simple
+
+## Formulario de contacto
+
+El formulario público usa Netlify Forms. En deploy, Netlify detecta el formulario `contacto` automáticamente.
+
+## Deploy en Netlify
+
+1. Conectar el repo a Netlify.
+2. Verificar:
+   - build command: `npm run build`
+   - plugin: `@netlify/plugin-nextjs`
+3. Configurar variables de entorno:
+   - `DATABASE_URL`
+   - `CLOUDINARY_CLOUD_NAME`
+   - `CLOUDINARY_API_KEY`
+   - `CLOUDINARY_API_SECRET`
+   - `ADMIN_EMAIL`
+   - `ADMIN_PASSWORD`
+   - `AUTH_SECRET`
+   - `NEXT_PUBLIC_SITE_URL`
+4. Deploy.
+
+Archivo incluido:
+
+- [netlify.toml](./netlify.toml)
+
+## Notas
+
+- El contenido institucional del sitio original fue reorganizado en una landing moderna.
+- Se priorizó mobile-first, performance y claridad visual.
+- Si Neon no está configurado, la web pública muestra materiales de ejemplo.
+- Si el stack privado no está configurado, el admin informa qué variables faltan.
