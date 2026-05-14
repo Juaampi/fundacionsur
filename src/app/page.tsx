@@ -6,11 +6,13 @@ import { ContactForm } from "@/components/contact-form";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { TemporaryNewsCard } from "@/components/temporary-news-card";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { formatDate } from "@/lib/utils";
 import {
   contactInfo,
   featuredVideos,
+  galleryMedia,
   galleryImages,
   heroMetrics,
   institutionalCopy,
@@ -109,6 +111,8 @@ export default function HomePage() {
             </p>
           </div>
         </section>
+
+        <TemporaryNewsCard />
 
         <section className="section-shell py-16">
           <SectionHeading
@@ -311,23 +315,35 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Galería"
             title="Una galería real, no una maqueta vacía"
-            description="Imágenes del sitio original para darle más cuerpo visual, más contexto y una sensación de actividad real."
+            description="Imágenes y videos reales de Fundación Sur para darle más cuerpo visual, más contexto y una sensación de actividad en campo."
           />
 
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {galleryImages.map((image, index) => (
+            {galleryMedia.map((item, index) => (
               <figure
-                key={image}
+                key={`${item.type}-${item.src}`}
                 className={`surface-card relative overflow-hidden rounded-[1.8rem] ${
                   index === 0 ? "md:col-span-2 xl:col-span-2 h-[360px]" : "h-[260px]"
                 }`}
               >
-                <Image
-                  src={image}
-                  alt="Prácticas y formación Fundación Sur"
-                  fill
-                  className="object-cover transition duration-500 hover:scale-105"
-                />
+                {item.type === "image" ? (
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    className="object-cover transition duration-500 hover:scale-105"
+                  />
+                ) : (
+                  <video
+                    src={item.src}
+                    className="h-full w-full object-cover"
+                    controls
+                    preload="metadata"
+                    playsInline
+                  >
+                    Tu navegador no soporta videos HTML5.
+                  </video>
+                )}
               </figure>
             ))}
           </div>

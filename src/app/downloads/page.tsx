@@ -7,9 +7,9 @@ import { SiteHeader } from "@/components/site-header";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 
 export const metadata: Metadata = {
-  title: "Materiales de clase | Escuela de Oficios",
+  title: "Manuales y especialidades | Escuela de Oficios",
   description:
-    "Descargá materiales publicados, apuntes, guías y archivos de apoyo de Escuela de Oficios Sur Servicios Educativos.",
+    "Consultá manuales, especialidades y material de apoyo de Escuela de Oficios Sur Servicios Educativos.",
 };
 
 export default function DownloadsPage() {
@@ -19,8 +19,8 @@ export default function DownloadsPage() {
       <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Descargas"
-          title="Materiales de clases y recursos publicados"
-          description="Esta sección muestra únicamente contenidos publicados desde el panel administrador. Los archivos se gestionan desde Cloudinary y los registros viven en Neon, pero ahora dentro del mismo lenguaje visual del sitio público."
+          title="Tapas de manuales y especialidades"
+          description="Acá se muestran las tapas de los manuales de la escuela. Cada tapa corresponde a una especialidad de formación."
         />
         <div className="mt-10">
           <DownloadsList />

@@ -1,10 +1,10 @@
 import type { ClassContent, HeroMetric, NewsItem, Program } from "@/types";
 
 export const heroMetrics: HeroMetric[] = [
-  { value: "11+", label: "años formando y capacitando RRHH" },
+  { value: "15", label: "años ininterrumpidos capacitando y formando RRHH" },
   { value: "240", label: "empresas capacitadas" },
   { value: "2500", label: "alumnos certificados" },
-  { value: "AR + Latam", label: "alcance regional en formación técnica" },
+  { value: "AR · PY · UY", label: "presencia en Argentina, Paraguay y Uruguay" },
 ];
 
 export const programs: Program[] = [
@@ -62,7 +62,7 @@ export const newsItems: NewsItem[] = [
 ];
 
 export const institutionalCopy = {
-  eyebrow: "11 años formando y capacitando los RRHH de Sudamérica",
+  eyebrow: "15 Años ininterrumpidos capacitando y formando RRHH en Argentina, Paraguay y Uruguay",
   title: "Experiencia, conocimientos y saber hacer.",
   subtitle:
     "Fundación Sur Servicios Educativos acompaña a personas, empresas y equipos técnicos con programas de formación profesional en maquinaria pesada, seguridad operativa y desempeño laboral en campo real.",
@@ -70,7 +70,7 @@ export const institutionalCopy = {
     "La web pública mantiene el nuevo diseño contemporáneo y suma el acceso al panel administrador y a la sección de materiales sin romper la identidad visual.",
   aboutTitle: "Quiénes somos",
   aboutParagraphs: [
-    "Somos una fundación educativa creada y dirigida por Miguel Ángel Vargas, docente instructor de formación profesional con extensa experiencia en operación y producción de maquinarias pesadas, además de trayectoria en el campo productivo vial, minero y petrolero.",
+    "Somos una fundación educativa creada y dirigida por el profesor Miguel Ángel Vargas, docente de formación profesional con extensa experiencia en operación y producción de maquinarias pesadas, además de trayectoria en el campo productivo vial, minero y petrolero.",
     "Como punto de partida, Fundación Sur programa y ejecuta capacitaciones en distintos perfiles laborales basados en la experiencia, la educación y el trabajo real.",
     "Nuestro mayor logro es marcar un antes y un después en la calidad de los recursos humanos vinculados a maquinaria pesada, certificando aptitudes laborales y brindando herramientas adecuadas para el correcto uso de los equipos.",
     "Esto colabora con la reducción de roturas, mejora operativa y priorización del capital humano desde la seguridad y la responsabilidad técnica.",
@@ -78,7 +78,7 @@ export const institutionalCopy = {
   differentiationTitle: "Qué hacemos",
   differentiationBullets: [
     "Formación y capacitación de RRHH para obras viales, mineras, petroleras, civiles y portuarias",
-    "Programas itinerantes o en escuela propia, con instructores profesionales para cada oficio",
+    "Programas itinerantes o en escuela propia, con profesores especializados para cada oficio",
     "Inspección, seminarios y clases teóricas y prácticas para empresas, mandos medios e ingenieros",
     "Capacitación con valor agregado orientada a seguridad, productividad y empleabilidad",
   ],
@@ -88,22 +88,137 @@ export const institutionalCopy = {
   directorTitle: "Dirección de capacitación",
   directorName: "Miguel Ángel Vargas",
   directorText:
-    "Director de capacitación y docente instructor de formación profesional, con experiencia concreta en operación de maquinaria pesada, formación técnica y desarrollo de perfiles laborales competitivos.",
+    "Director de capacitación y profesor de formación profesional, con experiencia concreta en operación de maquinaria pesada, formación técnica y desarrollo de perfiles laborales competitivos.",
 };
 
 export const galleryImages = [
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.31.18-3.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/07/WhatsApp-Image-2022-05-09-at-11.13.03-PM.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.31.19-2.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2021/03/WhatsApp-Image-2019-10-31-at-10.22.21.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.07.46.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.08.24.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.33.53-2.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2021/03/18620483_859298534227603_274095076679702878_n.jpg",
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-20.13.51-4.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.33.52.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2021/03/WhatsApp-Image-2019-10-31-at-10.22.19.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.31.17.jpeg",
+  "/images/gallery/field-practice-1.jpeg",
+  "/images/gallery/field-practice-2.jpeg",
+  "/images/gallery/field-practice-3.jpeg",
+  "/images/gallery/gallery-whatsapp-02.jpeg",
+  "/images/gallery/gallery-whatsapp-03.jpeg",
+  "/images/gallery/gallery-whatsapp-04.jpeg",
+  "/images/gallery/gallery-whatsapp-05.jpeg",
+  "/images/gallery/gallery-whatsapp-06.jpeg",
+  "/images/gallery/gallery-whatsapp-07.jpeg",
+];
+
+export const galleryMedia = [
+  ...galleryImages.map((src) => ({
+    type: "image" as const,
+    src,
+    alt: "Prácticas y formación Fundación Sur",
+  })),
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.44.52 PM.jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.44.52 PM (2).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.44.52 PM (1).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.44.51 PM.jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.44.50 PM.jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.11 PM.jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.10 PM.jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.10 PM (3).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.10 PM (2).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.10 PM (1).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.09 PM.jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.09 PM (3).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.09 PM (2).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.09 PM (1).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.08 PM.jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.08 PM (1).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.06 PM.jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "image" as const,
+    src: encodeURI("/gallery/WhatsApp Image 2026-05-13 at 7.42.06 PM (1).jpeg"),
+    alt: "Actividad de capacitación Fundación Sur",
+  },
+  {
+    type: "video" as const,
+    src: encodeURI("/gallery/WhatsApp Video 2026-05-13 at 7.40.24 PM.mp4"),
+    alt: "Video de capacitación Fundación Sur",
+  },
+  {
+    type: "video" as const,
+    src: encodeURI("/gallery/WhatsApp Video 2026-05-13 at 7.40.32 PM.mp4"),
+    alt: "Video de capacitación Fundación Sur",
+  },
+  {
+    type: "video" as const,
+    src: encodeURI("/gallery/WhatsApp Video 2026-05-13 at 7.42.04 PM.mp4"),
+    alt: "Video de capacitación Fundación Sur",
+  },
+  {
+    type: "video" as const,
+    src: encodeURI("/gallery/WhatsApp Video 2026-05-13 at 7.42.05 PM.mp4"),
+    alt: "Video de capacitación Fundación Sur",
+  },
 ];
 
 export const institutionalPillars = [
@@ -145,42 +260,138 @@ export const featuredVideos = [
 ];
 
 export const contactInfo = {
-  phones: ["+54 9 351 618 0655", "+54 9 351 207 0609", "03543 409945"],
-  emails: ["instructor.mav@gmail.com", "csurfundacion@yahoo.com"],
+  phones: ["3512070609", "3516371740", "3516180655"],
+  emails: ["csurfundacion@yahoo.com", "miguelangel_vargas@yahoo.com.ar"],
   address:
-    "Pérez Amuchastegui 8701, Barrio Mercantil Anexo, Argüello, Córdoba Capital, CP 5147, Argentina",
+    "Manzana 13 Casa 23, Barrio Arturo Capdevila, Córdoba Capital, CP 5012, Argentina",
   facebook: "https://www.facebook.com/csurfundacion/",
   youtube: "https://www.youtube.com/watch?v=l88wlqRDP4I",
   whatsapp: "5493512070609",
 };
 
 export const categories = [
-  "Maquinaria pesada",
-  "Seguridad laboral",
-  "Prácticas profesionalizantes",
-  "Material institucional",
-  "Empresas y organizaciones",
+  "Excavadora",
+  "Retro Excavadora",
+  "Motoniveladora",
+  "Manejo defensivo de camión",
+  "Pala cargadora",
+  "Grúas",
+  "Auto elevador",
+  "Mecánica vial",
+  "Mecánica hidráulica",
+  "Mandos medios",
+  "Camiones mineros",
 ];
 
 export const sampleMaterials: ClassContent[] = [
   {
     id: "sample-1",
-    title: "Guía introductoria de seguridad operativa",
-    description:
-      "Documento base para reconocer riesgos, protocolos y buenas prácticas antes de la práctica en campo.",
-    category: "Seguridad laboral",
+    title: "Excavadora",
+    description: "Tapa del cuaderno de clases de Excavadora.",
+    category: "Excavadora",
     date: "2026-04-01",
     file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112815.png"),
     status: "published",
   },
   {
     id: "sample-2",
-    title: "Checklist de inspección diaria de equipos",
-    description:
-      "Herramienta de apoyo para revisar estado general, puntos críticos y condiciones de uso.",
-    category: "Maquinaria pesada",
+    title: "Retro Excavadora",
+    description: "Tapa del cuaderno de clases de Retro Excavadora.",
+    category: "Retro Excavadora",
     date: "2026-03-20",
     file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112820.png"),
+    status: "published",
+  },
+  {
+    id: "sample-3",
+    title: "Motoniveladora",
+    description: "Tapa del cuaderno de clases de Motoniveladora.",
+    category: "Motoniveladora",
+    date: "2026-03-12",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112830.png"),
+    status: "published",
+  },
+  {
+    id: "sample-4",
+    title: "Manejo defensivo de camión",
+    description: "Tapa del cuaderno de clases de Manejo defensivo de camión.",
+    category: "Manejo defensivo de camión",
+    date: "2026-02-28",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112835.png"),
+    status: "published",
+  },
+  {
+    id: "sample-5",
+    title: "Pala cargadora",
+    description: "Tapa del cuaderno de clases de Pala cargadora.",
+    category: "Pala cargadora",
+    date: "2026-02-10",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112841.png"),
+    status: "published",
+  },
+  {
+    id: "sample-6",
+    title: "Grúas",
+    description: "Tapa del cuaderno de clases de Grúas.",
+    category: "Grúas",
+    date: "2026-02-05",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112846.png"),
+    status: "published",
+  },
+  {
+    id: "sample-7",
+    title: "Auto elevador",
+    description: "Tapa del cuaderno de clases de Auto elevador.",
+    category: "Auto elevador",
+    date: "2026-02-01",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112851.png"),
+    status: "published",
+  },
+  {
+    id: "sample-8",
+    title: "Mecánica vial",
+    description: "Tapa del cuaderno de clases de Mecánica vial.",
+    category: "Mecánica vial",
+    date: "2026-01-28",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112857.png"),
+    status: "published",
+  },
+  {
+    id: "sample-9",
+    title: "Mecánica hidráulica",
+    description: "Tapa del cuaderno de clases de Mecánica hidráulica.",
+    category: "Mecánica hidráulica",
+    date: "2026-01-22",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112906.png"),
+    status: "published",
+  },
+  {
+    id: "sample-10",
+    title: "Mandos medios",
+    description: "Tapa del cuaderno de clases de Mandos medios.",
+    category: "Mandos medios",
+    date: "2026-01-18",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112910.png"),
+    status: "published",
+  },
+  {
+    id: "sample-11",
+    title: "Camiones mineros",
+    description: "Tapa del cuaderno de clases de Camiones mineros.",
+    category: "Camiones mineros",
+    date: "2026-01-12",
+    file_url: "#",
+    image_url: encodeURI("/manual-covers/Captura de pantalla 2026-05-14 112917.png"),
     status: "published",
   },
 ];
