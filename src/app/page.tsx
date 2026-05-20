@@ -22,9 +22,9 @@ import {
 } from "@/services/site-content";
 
 const courseImages = [
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-20.13.51-8.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/07/WhatsApp-Image-2022-05-09-at-11.13.13-PM-1.jpeg",
-  "https://csurfundacion.org/wp-content/uploads/2022/09/WhatsApp-Image-2022-08-30-at-19.12.53-2.jpeg",
+  "/images/courses/course-motoniveladora.jpeg",
+  "/images/courses/course-grua.jpeg",
+  "/images/courses/course-incompany.jpeg",
 ];
 
 export default function HomePage() {
@@ -39,7 +39,7 @@ export default function HomePage() {
         <section id="inicio" className="hero-full relative overflow-hidden border-b border-white/8">
           <div className="hero-background">
             <Image
-              src="https://csurfundacion.org/wp-content/uploads/2021/03/18622228_856413581182765_1916577157629690074_n-1.jpg"
+              src="/images/hero/training-team.jpg"
               alt="Capacitación práctica en maquinaria pesada"
               fill
               priority
@@ -376,7 +376,7 @@ export default function HomePage() {
           <div className="surface-card grid gap-8 rounded-[2.2rem] p-6 lg:grid-cols-[260px_1fr] lg:p-8">
             <div className="relative aspect-square overflow-hidden rounded-[1.7rem] border border-white/8 bg-black/20">
               <Image
-                src="https://csurfundacion.org/wp-content/uploads/2021/03/angel.png"
+                src="/images/people/miguel-angel-vargas.png"
                 alt={institutionalCopy.directorName}
                 fill
                 className="object-cover"

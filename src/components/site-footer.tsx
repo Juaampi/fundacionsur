@@ -58,8 +58,20 @@ export function SiteFooter() {
           </a>
         </div>
       </div>
-      <div className="border-t border-white/8 px-4 py-4 text-center text-xs text-white/55 sm:px-6 lg:px-8">
-        Fundación Sur Servicios Educativos. Diseño público renovado, panel en /admin y materiales públicos en /downloads.
+      <div className="border-t border-white/8 px-4 py-4 text-xs text-white/55 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <span>
+            Fundación Sur Servicios Educativos. Diseño público renovado, panel en /admin y materiales públicos en /downloads.
+          </span>
+          <a
+            href="https://andinaweb.com.ar"
+            target="_blank"
+            rel="noreferrer"
+            className="text-white/60 transition hover:text-white"
+          >
+            Desarrollado por andinaweb.com.ar
+          </a>
+        </div>
       </div>
     </footer>
   );
