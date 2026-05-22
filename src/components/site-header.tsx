@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { contactInfo } from "@/services/site-content";
 
 const navItems = [
@@ -24,18 +24,12 @@ export function SiteHeader() {
     <header className="header">
       <div className="header-inner">
         <Link href="/" className="header-brand" onClick={() => setOpen(false)}>
-          <div className="header-brand-icon overflow-hidden">
-            <Image
-              src="/brand/fundacion-sur-poster.jpeg"
-              alt="Fundación Sur"
-              width={40}
-              height={40}
-              className="h-full w-full object-cover"
-            />
+          <div className="header-brand-icon">
+            <BrandLogo size={56} priority className="h-14 w-14" imageClassName="p-[8%]" />
           </div>
           <div className="header-brand-text">
             <span className="header-brand-label">Fundación Sur</span>
-            <span className="header-brand-name">Servicios Educativos</span>
+            <span className="header-brand-name">Escuela de Oficios</span>
           </div>
         </Link>
 

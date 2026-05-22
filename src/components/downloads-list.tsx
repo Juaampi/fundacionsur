@@ -76,7 +76,7 @@ export function DownloadsList({ compact = false }: DownloadsListProps) {
           >
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
-                src={item.image_url || "/brand/fundacion-sur-poster.jpeg"}
+                src={item.image_url || "/brand/fundacion-sur-15-anos-logo.png"}
                 alt={`Tapa del manual ${item.title}`}
                 fill
                 className="object-cover transition duration-500 group-hover:scale-[1.02]"

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, LockKeyhole, Play, ShieldCheck } from "lucide-react";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { ContactForm } from "@/components/contact-form";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteFooter } from "@/components/site-footer";
@@ -51,38 +52,56 @@ export default function HomePage() {
           <div className="hero-overlay-secondary" />
 
           <div className="hero-content">
-            <div className="hero-content-inner">
-              <div className="hero-eyebrow">{institutionalCopy.eyebrow}</div>
+            <div className="hero-content-inner lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:gap-10 lg:space-y-0">
+              <div className="space-y-10">
+                <div className="hero-eyebrow">{institutionalCopy.eyebrow}</div>
 
-              <h1 className="hero-title max-w-6xl">
-                {titleParts.join(" ")}{" "}
-                <span className="hero-title-accent">{accentWord}</span>
-              </h1>
+                <h1 className="hero-title max-w-6xl">
+                  {titleParts.join(" ")}{" "}
+                  <span className="hero-title-accent">{accentWord}</span>
+                </h1>
 
-              <p className="hero-description max-w-3xl">
-                {institutionalCopy.subtitle}
-              </p>
+                <p className="hero-description max-w-3xl">
+                  {institutionalCopy.subtitle}
+                </p>
 
-              <div className="hero-actions">
-                <a
-                  href={`https://wa.me/${contactInfo.whatsapp}?text=Hola%2C%20quiero%20información%20sobre%20los%20cursos.`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="primary-button"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                  Pedir información
-                </a>
+                <div className="hero-actions">
+                  <a
+                    href={`https://wa.me/${contactInfo.whatsapp}?text=Hola%2C%20quiero%20información%20sobre%20los%20cursos.`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="primary-button"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                    Pedir información
+                  </a>
 
-                <Link href="/#galeria" className="secondary-button">
-                  Ver galería
-                </Link>
+                  <Link href="/#galeria" className="secondary-button">
+                    Ver galería
+                  </Link>
+                </div>
+
+                <div className="hero-tags">
+                  <span className="hero-tag">Formación profesional</span>
+                  <span className="hero-tag">Certificación laboral</span>
+                  <span className="hero-tag">Capacitación in company</span>
+                </div>
               </div>
 
-              <div className="hero-tags">
-                <span className="hero-tag">Formación profesional</span>
-                <span className="hero-tag">Certificación laboral</span>
-                <span className="hero-tag">Capacitación in company</span>
+              <div className="surface-card mt-6 flex items-center justify-center rounded-[2rem] border border-white/14 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(8,37,74,0.18))] p-6 shadow-[0_28px_70px_rgba(0,0,0,0.28)] lg:mt-0">
+                <div className="text-center">
+                  <BrandLogo
+                    size={190}
+                    priority
+                    className="mx-auto h-[190px] w-[190px]"
+                  />
+                  <p className="mt-5 text-xs font-semibold uppercase tracking-[0.34em] text-[var(--color-sand)]">
+                    Identidad institucional
+                  </p>
+                  <p className="mt-2 text-sm text-white/72">
+                    Escuela de Oficios · 15 años
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -183,13 +202,13 @@ export default function HomePage() {
 
             <div className="grid gap-4 sm:grid-cols-[0.74fr_1.26fr]">
               <div className="surface-card rounded-[2rem] p-4">
-                <div className="relative min-h-[320px] overflow-hidden rounded-[1.6rem] bg-black/20">
-                  <Image
-                    src="/brand/fundacion-sur-poster.jpeg"
-                    alt="Afiche institucional Fundación Sur"
-                    fill
-                    className="object-cover"
-                  />
+                <div className="flex min-h-[320px] items-center justify-center rounded-[1.6rem] bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),rgba(143,211,255,0.08)_36%,rgba(8,37,74,0.35)_100%)] px-4 py-8">
+                  <div className="text-center">
+                    <BrandLogo size={170} className="mx-auto h-[170px] w-[170px]" />
+                    <p className="mt-5 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-accent)]">
+                      Nuevo emblema institucional
+                    </p>
+                  </div>
                 </div>
               </div>
 

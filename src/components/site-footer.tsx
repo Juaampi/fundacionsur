@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { contactInfo } from "@/services/site-content";
 
 export function SiteFooter() {
@@ -9,21 +9,13 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.3fr_0.8fr_0.9fr] lg:px-8">
         <div className="space-y-4">
           <div className="flex items-center gap-4">
-            <div className="overflow-hidden rounded-2xl border border-white/10">
-              <Image
-                src="/brand/fundacion-sur-poster.jpeg"
-                alt="Fundación Sur"
-                width={72}
-                height={72}
-                className="h-[72px] w-[72px] object-cover"
-              />
-            </div>
+            <BrandLogo size={92} className="h-[92px] w-[92px] shrink-0" imageClassName="p-[8%]" />
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-sand)]">
                 Fundación Sur
               </p>
               <h3 className="font-serif-display text-3xl">
-                Formación técnica con impacto real.
+                Escuela de Oficios con impacto real.
               </h3>
             </div>
           </div>

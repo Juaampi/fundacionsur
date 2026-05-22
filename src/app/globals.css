@@ -238,7 +238,7 @@ p {
 }
 
 .header-brand-icon {
-  @apply flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/8 text-lg font-black text-white;
+  @apply flex items-center justify-center;
 }
 
 .header-brand-text {
@@ -279,7 +279,7 @@ p {
 .hero-full {
   @apply relative isolate overflow-hidden;
   height: 100vh;
-  margin-top: 60px;
+  margin-top: 88px;
 }
 
 .hero-background {
@@ -299,7 +299,7 @@ p {
 }
 
 .hero-content {
-  @apply relative z-10 flex h-[calc(100vh-60px)] items-center;
+  @apply relative z-10 flex h-[calc(100vh-88px)] items-center;
 }
 
 .hero-content-inner {
@@ -357,6 +357,10 @@ p {
 }
 
 @media (max-width: 768px) {
+  .header {
+    padding: 10px 0;
+  }
+
   h1 {
     @apply text-3xl sm:text-4xl;
   }
@@ -367,6 +371,31 @@ p {
 
   .section-shell {
     @apply px-4 sm:px-6;
+  }
+
+  .hero-full {
+    min-height: calc(100vh - 76px);
+    margin-top: 76px;
+  }
+
+  .hero-content {
+    @apply items-start;
+    min-height: calc(100vh - 76px);
+    height: auto;
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero-content-inner {
+    @apply space-y-6;
+  }
+
+  .hero-description {
+    @apply text-sm leading-7;
+  }
+
+  .hero-tags {
+    @apply pt-4;
   }
 
   .primary-button,

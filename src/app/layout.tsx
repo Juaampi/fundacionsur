@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     description:
       "Capacitación laboral, formación técnica y materiales de clase descargables.",
     type: "website",
-    images: ["/brand/fundacion-sur-poster.jpeg"],
+    images: ["/brand/fundacion-sur-15-anos-logo.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Escuela de Oficios | Sur Servicios Educativos",
     description:
       "Capacitación laboral, formación técnica y materiales de clase descargables.",
-    images: ["/brand/fundacion-sur-poster.jpeg"],
+    images: ["/brand/fundacion-sur-15-anos-logo.png"],
   },
 };
 
